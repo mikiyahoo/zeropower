@@ -1,0 +1,103 @@
+/* ===== forms.css ===== */
+/* Form elements: inputs, textareas, selects, checkboxes, radios, form wrapper */
+
+.form-group {
+  margin-bottom: var(--space-3);
+}
+
+label {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-family: var(--font-body);
+  font-weight: 400;
+  color: var(--color-off-white);
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  background-color: var(--color-charcoal);
+  border: 1px solid rgba(124, 58, 237, 0.2);
+  border-radius: var(--radius-medium);
+  color: var(--color-off-white);
+  transition: all var(--transition-fast);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--color-violet);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--color-muted);
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* Checkbox and Radio */
+.checkbox,
+.radio {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.checkbox input[type="checkbox"],
+.radio input[type="radio"] {
+  width: auto;
+  margin-right: 0.5rem;
+}
+
+/* Form validation */
+input.error,
+textarea.error {
+  border-color: #f87171;
+}
+
+.error-message {
+  color: #f87171;
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+}
+
+/* Multi-step form progress */
+.form-progress {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--space-4);
+}
+
+.form-progress-step {
+  flex: 1;
+  text-align: center;
+  padding: var(--space-1);
+  border-bottom: 2px solid rgba(124, 58, 237, 0.2);
+  color: var(--color-muted);
+}
+
+.form-progress-step.active {
+  border-bottom-color: var(--color-cyan);
+  color: var(--color-cyan);
+  font-weight: 500;
+}
+
+/* Form wrapper (optional container) */
+.form-wrapper {
+  background-color: rgba(30, 41, 59, 0.6);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(124, 58, 237, 0.2);
+  border-radius: var(--radius-large);
+  padding: var(--space-4);
+}

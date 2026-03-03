@@ -1,0 +1,224 @@
+/* ===== animations.css ===== */
+/* Keyframes and reusable animations, effect components */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideRight {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes glowPulse {
+  0% { box-shadow: 0 0 5px var(--color-violet); }
+  50% { box-shadow: 0 0 20px var(--color-violet), 0 0 40px var(--color-cyan); }
+  100% { box-shadow: 0 0 5px var(--color-violet); }
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Modern animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes floatReverse {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(20px); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+
+@keyframes morph {
+  0% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+  50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+  100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+}
+
+/* Utility animation classes */
+.animate-fade-in {
+  animation: fadeIn var(--transition-base) forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp var(--transition-base) forwards;
+}
+
+.animate-glow-pulse {
+  animation: glowPulse 2s infinite;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: floatReverse 7s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
+.animate-rotate {
+  animation: rotate 20s linear infinite;
+}
+
+.animate-morph {
+  animation: morph 8s ease-in-out infinite;
+}
+
+/* Scroll Reveal */
+.scroll-reveal {
+  opacity: 0;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.scroll-reveal.reveal-up {
+  transform: translateY(20px);
+}
+.scroll-reveal.reveal-down {
+  transform: translateY(-20px);
+}
+.scroll-reveal.reveal-left {
+  transform: translateX(20px);
+}
+.scroll-reveal.reveal-right {
+  transform: translateX(-20px);
+}
+.scroll-reveal.reveal-none {
+  transform: none;
+}
+.scroll-reveal.revealed {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* Glow Wrapper */
+.glow-wrapper {
+  display: inline-block;
+  transition: box-shadow var(--transition-base);
+}
+
+.glow-lime.glow-subtle:hover { box-shadow: 0 0 10px var(--color-cyan-light); }
+.glow-lime.glow-medium:hover { box-shadow: 0 0 20px var(--color-cyan-light); }
+.glow-lime.glow-strong:hover { box-shadow: 0 0 30px var(--color-cyan-light); }
+
+.glow-blue.glow-subtle:hover { box-shadow: 0 0 10px var(--color-violet); }
+.glow-blue.glow-medium:hover { box-shadow: 0 0 20px var(--color-violet); }
+.glow-blue.glow-strong:hover { box-shadow: 0 0 30px var(--color-violet); }
+
+.glow-teal.glow-subtle:hover { box-shadow: 0 0 10px var(--color-cyan); }
+.glow-teal.glow-medium:hover { box-shadow: 0 0 20px var(--color-cyan); }
+.glow-teal.glow-strong:hover { box-shadow: 0 0 30px var(--color-cyan); }
+
+.glow-green.glow-subtle:hover { box-shadow: 0 0 10px var(--color-cyan); }
+.glow-green.glow-medium:hover { box-shadow: 0 0 20px var(--color-cyan); }
+.glow-green.glow-strong:hover { box-shadow: 0 0 30px var(--color-cyan); }
+
+/* Gradient Background */
+.gradient-bg {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    45deg,
+    var(--gradient-start, var(--color-midnight)),
+    var(--gradient-mid, var(--color-charcoal)),
+    var(--gradient-end, var(--color-midnight))
+  );
+  background-size: 200% 200%;
+}
+
+.gradient-speed-slow {
+  animation: gradientShift 15s ease infinite;
+}
+.gradient-speed-medium {
+  animation: gradientShift 8s ease infinite;
+}
+.gradient-speed-fast {
+  animation: gradientShift 4s ease infinite;
+}
+
+/* Parallax Section */
+.parallax-section {
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  position: relative;
+}
+
+.parallax-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(10, 10, 15, 0.7);
+  z-index: 1;
+}
+
+.parallax-section > * {
+  position: relative;
+  z-index: 2;
+}

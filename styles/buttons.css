@@ -1,0 +1,313 @@
+/* ===== buttons.css ===== */
+/* All button variations */
+
+/* Button base */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: var(--radius-medium);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Arrow icon */
+.btn-arrow-icon {
+  width: 1.05rem;
+  height: 1.05rem;
+  transition: transform var(--transition-fast);
+}
+
+.btn:hover .btn-arrow-icon {
+  transform: translate(2px, -2px);
+}
+
+/* Modern Button Styles */
+.btn-modern {
+  position: relative;
+  padding: 1rem 2.5rem;
+  border-radius: 50px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  z-index: 1;
+  border: none;
+  cursor: pointer;
+  background: transparent;
+  color: white;
+}
+
+.btn-modern::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, var(--color-violet), var(--color-cyan));
+  z-index: -1;
+  transition: opacity 0.3s ease;
+}
+
+.btn-modern::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, var(--color-cyan), var(--color-violet));
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.btn-modern:hover::after {
+  opacity: 1;
+}
+
+.btn-modern:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--glow-modern);
+}
+
+.btn-outline-modern {
+  background: transparent;
+  border: 2px solid rgba(124, 58, 237, 0.4);
+  color: white;
+  padding: 1rem 2.5rem;
+  border-radius: 50px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.btn-outline-modern:hover {
+  border-color: var(--color-violet);
+  background: rgba(124, 58, 237, 0.15);
+  transform: translateY(-2px);
+  box-shadow: var(--glow-violet);
+}
+
+/* High-Emphasis Action Pills */
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-violet), var(--color-cyan));
+  color: var(--color-off-white);
+  border-radius: var(--radius-pill);
+  font-weight: 500;
+  box-shadow: var(--shadow-md);
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--color-cyan), var(--color-violet));
+  box-shadow: var(--glow-violet);
+  transform: translateY(-2px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-secondary {
+  background: linear-gradient(135deg, var(--color-charcoal), var(--color-slate-dark));
+  color: var(--color-off-white);
+  border-radius: var(--radius-pill);
+  font-weight: 500;
+  border: 1px solid rgba(124, 58, 237, 0.2);
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background: linear-gradient(135deg, var(--color-slate-dark), var(--color-charcoal));
+  box-shadow: var(--glow-cyan);
+  border-color: rgba(6, 182, 212, 0.4);
+  transform: translateY(-2px);
+}
+
+.btn-secondary:active {
+  transform: translateY(0);
+}
+
+/* Ghost Button */
+.btn-ghost {
+  background: transparent;
+  color: var(--color-off-white);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-pill);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn-ghost:hover {
+  background: rgba(124, 58, 237, 0.1);
+  border-color: var(--color-violet);
+  transform: translateY(-2px);
+}
+
+/* Outlined and Framed Variations */
+.btn-outline {
+  background-color: transparent;
+  color: var(--color-violet-light);
+  border: 2px solid var(--color-violet);
+  border-radius: var(--radius-medium);
+  padding: calc(0.75rem - 2px) calc(1.5rem - 2px);
+  cursor: pointer;
+}
+
+.btn-outline:hover {
+  background-color: var(--color-violet);
+  color: var(--color-off-white);
+  border-color: var(--color-violet);
+  box-shadow: var(--glow-violet);
+}
+
+.btn-light-frame {
+  background-color: var(--color-off-white);
+  color: var(--color-midnight);
+  border-radius: var(--radius-medium);
+  font-weight: 500;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+}
+
+.btn-light-frame:hover {
+  background-color: var(--color-light-gray);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-light-frame.btn-chevron::after {
+  content: " >";
+  font-size: 1.2em;
+  font-weight: 500;
+  transition: transform var(--transition-fast);
+}
+
+.btn-light-frame.btn-chevron:hover::after {
+  transform: translateX(4px);
+}
+
+/* Icon Buttons */
+.btn-icon-square {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: linear-gradient(135deg, var(--color-violet), var(--color-cyan));
+  color: var(--color-off-white);
+  border-radius: var(--radius-small);
+  font-size: 1.25rem;
+  padding: 0;
+  border: none;
+  transition: all var(--transition-fast);
+  gap: 0.35rem;
+  cursor: pointer;
+}
+
+.btn-icon-square:hover {
+  background: linear-gradient(135deg, var(--color-cyan), var(--color-violet));
+  transform: scale(1.05) rotate(5deg);
+  box-shadow: var(--glow-violet);
+}
+
+.btn-icon-square svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.btn-icon-circle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: transparent;
+  color: var(--color-cyan);
+  border: none;
+  padding: 0;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.btn-icon-circle .circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: linear-gradient(135deg, var(--color-cyan), var(--color-violet));
+  color: var(--color-off-white);
+  border-radius: 50%;
+  font-size: 1.25rem;
+  transition: all var(--transition-fast);
+}
+
+.btn-icon-circle .circle svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.btn-icon-circle:hover {
+  color: var(--color-cyan-light);
+}
+
+.btn-icon-circle:hover .circle {
+  background: linear-gradient(135deg, var(--color-violet), var(--color-cyan));
+  transform: scale(1.05);
+  box-shadow: var(--glow-cyan);
+}
+
+/* Size Modifiers */
+.btn-small {
+  font-size: 0.875rem;
+  padding: 0.5rem 1rem;
+}
+
+.btn-icon-square.btn-small {
+  width: 2rem;
+  height: 2rem;
+  font-size: 1rem;
+}
+
+.btn-large {
+  font-size: 1.125rem;
+  padding: 1rem 2rem;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* Responsive button adjustments */
+@media (max-width: 768px) {
+  .btn {
+    padding: 0.6rem 1.2rem;
+  }
+
+  .btn-large {
+    padding: 0.8rem 1.6rem;
+  }
+  
+  .btn-modern,
+  .btn-outline-modern {
+    padding: 0.8rem 2rem;
+  }
+}
